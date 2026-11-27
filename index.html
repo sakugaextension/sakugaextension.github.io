@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sakugaloader - free Sakugabooru panel for After Effects</title>
 <meta name="description" content="Search, save, upscale and import sakuga clips without leaving After Effects. Free for Windows and Mac.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff3b6b'/><text x='32' y='45' font-family='Arial' font-size='38' font-weight='900' text-anchor='middle' fill='white'>S</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='22' fill='%23ff3b6b'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
@@ -14,10 +14,10 @@
 <body>
 
 <header class="top">
-  <a class="brand" href="#home"><span class="badge">S</span>Sakugaloader</a>
+  <a class="brand" href="#home">Sakugaloader</a>
   <nav>
     <a href="#try" data-try hidden>Try it</a>
-    <a href="#features">Tabs</a>
+    <a href="#tools">Tools</a>
     <a href="#install">Install</a>
     <a href="#faq">FAQ</a>
     <a class="get" href="#download">Download</a>
@@ -26,7 +26,7 @@
 
 <main>
   <section class="hero" id="home">
-    <div class="backdrop" data-media="background" aria-hidden="true"></div>
+    <div class="wall" aria-hidden="true"></div>
     <h1>Sakugaloader</h1>
     <p class="for">for Mac and Windows</p>
     <p class="versions">After Effects 2020 (17.5) or newer</p>
@@ -36,12 +36,41 @@
     </div>
   </section>
 
+  <section class="tools reveal" id="tools" aria-label="Tools">
+    <a class="tool" href="#f-search">
+      <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
+      <strong>Search</strong>
+      <small>Find any sakuga</small>
+    </a>
+    <a class="tool" href="#f-library">
+      <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>
+      <strong>Library</strong>
+      <small>Keep your clips</small>
+    </a>
+    <a class="tool" href="#f-upscale">
+      <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-5M14 4h6v6M20 4l-8 8"/></svg></span>
+      <strong>Upscale</strong>
+      <small>Raise the resolution</small>
+    </a>
+    <a class="tool" href="#f-anivocal">
+      <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span>
+      <strong>AniVocal</strong>
+      <small>Split the vocals</small>
+    </a>
+    <a class="tool" href="#f-trace">
+      <span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5a1 1 0 0 0-1 1v3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.5"/></svg></span>
+      <strong>Trace</strong>
+      <small>Which anime is it?</small>
+    </a>
+  </section>
+
+  <div class="tags" aria-label="Popular tags"></div>
+
   <section class="try" id="try" hidden>
     <h2>Try the search</h2>
     <p>A demo of the Search tab with a selection of clips. The panel searches all of Sakugabooru.</p>
     <div class="demo">
       <div class="d-side">
-        <span class="badge">S</span>
           <button type="button" class="active" aria-label="Search" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
           <button type="button" data-locked="Library" aria-label="Library (only in the panel)" title="Library (only in the panel)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span class="d-lock">🔒</span></button>
           <button type="button" data-locked="Upscale" aria-label="Upscale (only in the panel)" title="Upscale (only in the panel)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-5M14 4h6v6M20 4l-8 8"/></svg><span class="d-lock">🔒</span></button>
@@ -82,35 +111,35 @@
   </section>
 
   <div id="features">
-    <section class="feature reveal">
+    <section class="feature reveal" id="f-search">
       <div class="text">
         <h2>Search</h2>
         <p>Search by tags, animators and anime. Browse recent, top, random and pools.</p>
       </div>
       <div class="media" data-media="search"></div>
     </section>
-    <section class="feature reveal">
+    <section class="feature reveal" id="f-library">
       <div class="text">
         <h2>Library</h2>
         <p>Your saved clips in one place, ready to import.</p>
       </div>
       <div class="media" data-media="library"></div>
     </section>
-    <section class="feature reveal">
+    <section class="feature reveal" id="f-upscale">
       <div class="text">
         <h2>Upscale</h2>
         <p>Raise the resolution of one clip or a whole queue.</p>
       </div>
       <div class="media" data-media="upscale"></div>
     </section>
-    <section class="feature reveal">
+    <section class="feature reveal" id="f-anivocal">
       <div class="text">
         <h2>AniVocal</h2>
         <p>Separate vocals and instrumental from any audio or video file.</p>
       </div>
       <div class="media" data-media="anivocal"></div>
     </section>
-    <section class="feature reveal">
+    <section class="feature reveal" id="f-trace">
       <div class="text">
         <h2>Trace</h2>
         <p>Drop an image or a clip and find the anime and episode, using trace.moe.</p>
@@ -175,5 +204,6 @@
 
 <script src="site.js"></script>
 <script src="demo.js"></script>
+<script src="deco.js"></script>
 </body>
 </html>
