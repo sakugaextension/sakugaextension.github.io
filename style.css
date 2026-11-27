@@ -204,7 +204,7 @@ h2 em,.try h2,.cta h2{background:linear-gradient(95deg,#fff 30%,#ff7d9d);-webkit
 .dl-menu a{display:flex;align-items:baseline;gap:10px;padding:9px 16px}
 .dl-menu a:hover,.dl-menu a:focus-visible{background:rgba(255,59,107,.2)}
 .dl-menu strong{font-size:13px}
-.dl-menu small{font-size:11px;color:var(--muted)}
+.dl-menu small{font-size:11px;color:var(--muted);white-space:nowrap}
 .dl-menu .recommended{border-bottom:1px solid var(--line)}
 .dl-menu p{padding:8px 16px 4px;font-size:11px;color:var(--muted)}
 .tag{margin-left:auto;padding:1px 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;letter-spacing:0}
@@ -230,3 +230,33 @@ h2 em,.try h2,.cta h2{background:linear-gradient(95deg,#fff 30%,#ff7d9d);-webkit
   .log-box{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:460px}
   .log-versions{flex-direction:row;border-right:0;border-bottom:1px solid var(--line)}
 }
+
+/* Softer corners instead of full pills */
+.dl{border-radius:12px}
+.split.ready .dl{border-radius:12px 0 0 12px}
+.dl-more{width:46px;border-radius:0 12px 12px 0}
+.dl-menu{border-radius:12px}
+nav .get{border-radius:8px}
+.tags button{border-radius:8px}
+.demo .d-modes button{border-radius:9px}
+.tag{border-radius:5px}
+
+/* Thin pink scroll bars, on the page and inside the boxes */
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:6px;background:linear-gradient(180deg,#ff3b6b,#8d3fd1) padding-box}
+::-webkit-scrollbar-thumb:hover{border-width:1px;background:linear-gradient(180deg,#ff6a8f,#a463ff) padding-box}
+::-webkit-scrollbar-button,::-webkit-scrollbar-corner{display:none}
+html::-webkit-scrollbar-track{background:var(--bg)}
+.dl-menu::-webkit-scrollbar,.log-box ::-webkit-scrollbar,.log-body::-webkit-scrollbar,.d-screen::-webkit-scrollbar{width:8px;height:6px}
+@supports not selector(::-webkit-scrollbar){
+  *{scrollbar-width:thin;scrollbar-color:#c2335a transparent}
+}
+
+/* The Windows button and its arrow lift and glow together */
+.split{transition:transform .15s}
+.split:hover{transform:translateY(-2px)}
+.split .dl:hover{transform:none}
+.split.ready{border-radius:12px;box-shadow:0 8px 34px rgba(255,59,107,.4)}
+.split.ready .dl.primary{box-shadow:none}
+@media (prefers-reduced-motion:reduce){.split{transition:none}}
