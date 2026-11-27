@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakugaloader - free Sakugabooru panel for After Effects</title>
+<meta name="description" content="Search, save, upscale and import sakuga clips without leaving After Effects. Free for Windows and Mac.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff3b6b'/><text x='32' y='45' font-family='Arial' font-size='38' font-weight='900' text-anchor='middle' fill='white'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#home"><span class="badge">S</span>Sakugaloader</a>
+  <nav>
+    <a href="#try" data-try hidden>Try it</a>
+    <a href="#features">Tabs</a>
+    <a href="#install">Install</a>
+    <a href="#faq">FAQ</a>
+    <a class="get" href="#download">Download</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="backdrop" data-media="background" aria-hidden="true"></div>
+    <h1>Sakugaloader</h1>
+    <p class="for">for Mac and Windows</p>
+    <p class="versions">After Effects 2020 (17.5) or newer</p>
+    <div class="downloads">
+      <a class="dl primary" data-dl="win" href="https://github.com/wrdflap21-code/Sakuga-Upadate/releases/download/v4.2.0/Sakugaloader-v4.2.0.zip"><strong>Download for Windows</strong><small><span class="ver">v4.2.0</span> · ZIP</small></a>
+      <a class="dl" data-dl="mac" href="https://github.com/wrdflap21-code/Sakuga-Upadate/releases/download/v4.2.0/Sakugaloader-Mac-v4.2.0.zip"><strong>Download for Mac</strong><small><span class="ver">v4.2.0</span> · ZIP</small></a>
+    </div>
+  </section>
+
+  <section class="try" id="try" hidden>
+    <h2>Try the search</h2>
+    <p>A demo of the Search tab with a selection of clips. The panel searches all of Sakugabooru.</p>
+    <div class="demo">
+      <div class="d-side">
+        <span class="badge">S</span>
+          <button type="button" class="active" aria-label="Search" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+          <button type="button" data-locked="Library" aria-label="Library (only in the panel)" title="Library (only in the panel)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span class="d-lock">🔒</span></button>
+          <button type="button" data-locked="Upscale" aria-label="Upscale (only in the panel)" title="Upscale (only in the panel)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-5M14 4h6v6M20 4l-8 8"/></svg><span class="d-lock">🔒</span></button>
+          <button type="button" data-locked="AniVocal" aria-label="AniVocal (only in the panel)" title="AniVocal (only in the panel)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><span class="d-lock">🔒</span></button>
+          <button type="button" data-locked="Trace" aria-label="Trace (only in the panel)" title="Trace (only in the panel)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5a1 1 0 0 0-1 1v3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.5"/></svg><span class="d-lock">🔒</span></button>
+      </div>
+      <div class="d-main">
+        <div class="d-screen">
+          <div class="d-search">
+            <form class="d-form" role="search">
+              <input class="d-input" type="search" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Example: yutaka_nakamura effects" aria-label="Search Sakugabooru by tags">
+              <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+            </form>
+            <div class="d-suggest" hidden></div>
+          </div>
+          <div class="d-modes">
+            <button type="button" data-mode="recent">Recent</button>
+            <button type="button" data-mode="top">Top</button>
+            <button type="button" data-mode="random">Random</button>
+          </div>
+          <p class="d-status" aria-live="polite"></p>
+          <div class="d-grid"></div>
+          <div class="d-pager" hidden>
+            <button type="button" class="d-prev" aria-label="Previous page">‹</button>
+            <span class="d-page">1</span>
+            <button type="button" class="d-next" aria-label="Next page">›</button>
+          </div>
+        </div>
+        <div class="d-player" hidden>
+          <button type="button" class="d-close" aria-label="Close">✕</button>
+          <div class="d-stage"></div>
+          <p class="d-tags"></p>
+          <a class="d-post" target="_blank" rel="noopener noreferrer">Open on Sakugabooru ↗</a>
+        </div>
+        <div class="d-toast" hidden><span></span> <a href="#download">Download</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="features">
+    <section class="feature reveal">
+      <div class="text">
+        <h2>Search</h2>
+        <p>Search by tags, animators and anime. Browse recent, top, random and pools.</p>
+      </div>
+      <div class="media" data-media="search"></div>
+    </section>
+    <section class="feature reveal">
+      <div class="text">
+        <h2>Library</h2>
+        <p>Your saved clips in one place, ready to import.</p>
+      </div>
+      <div class="media" data-media="library"></div>
+    </section>
+    <section class="feature reveal">
+      <div class="text">
+        <h2>Upscale</h2>
+        <p>Raise the resolution of one clip or a whole queue.</p>
+      </div>
+      <div class="media" data-media="upscale"></div>
+    </section>
+    <section class="feature reveal">
+      <div class="text">
+        <h2>AniVocal</h2>
+        <p>Separate vocals and instrumental from any audio or video file.</p>
+      </div>
+      <div class="media" data-media="anivocal"></div>
+    </section>
+    <section class="feature reveal">
+      <div class="text">
+        <h2>Trace</h2>
+        <p>Drop an image or a clip and find the anime and episode, using trace.moe.</p>
+      </div>
+      <div class="media" data-media="trace"></div>
+    </section>
+  </div>
+
+  <section class="cta reveal" id="download">
+    <h2>Get Sakugaloader</h2>
+    <p class="versions">Free for Windows and Mac</p>
+    <div class="downloads">
+      <a class="dl primary" data-dl="win" href="https://github.com/wrdflap21-code/Sakuga-Upadate/releases/download/v4.2.0/Sakugaloader-v4.2.0.zip"><strong>Download for Windows</strong><small><span class="ver">v4.2.0</span> · ZIP</small></a>
+      <a class="dl" data-dl="mac" href="https://github.com/wrdflap21-code/Sakuga-Upadate/releases/download/v4.2.0/Sakugaloader-Mac-v4.2.0.zip"><strong>Download for Mac</strong><small><span class="ver">v4.2.0</span> · ZIP</small></a>
+    </div>
+  </section>
+
+  <section class="list" id="install">
+    <h2>How to install</h2>
+    <details>
+      <summary>Windows</summary>
+      <ol>
+        <li>Close After Effects.</li>
+        <li>Extract the whole ZIP.</li>
+        <li>Double-click <b>Sakugaloader-Setup.exe</b>. If Windows shows a blue warning, click <b>More info > Run anyway</b>.</li>
+        <li>Open After Effects: <b>Window > Extensions > Sakugaloader</b>.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Mac</summary>
+      <ol>
+        <li>Close After Effects.</li>
+        <li>Extract the ZIP (double-click it).</li>
+        <li>Open <b>Terminal</b>, type <code>bash </code> (with a space), drag <b>install-mac.sh</b> into it and press Enter.</li>
+        <li>Open After Effects: <b>Window > Extensions > Sakugaloader</b>.</li>
+      </ol>
+      <p>FFmpeg, clip cutting, Upscale and AniVocal need Apple Silicon (M1 or newer).</p>
+    </details>
+  </section>
+
+  <section class="list" id="faq">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Is it paid?</summary>
+      <p>No. Sakugaloader is free and must stay free: it cannot be sold.</p>
+    </details>
+    <details>
+      <summary>How do I update?</summary>
+      <p>In the panel, open <b>About > Updates</b>. Then restart After Effects.</p>
+    </details>
+    <details>
+      <summary>Importing does not work. What now?</summary>
+      <p>In After Effects, under <b>Scripting & Expressions</b>, enable <b>Allow Scripts to Write Files and Access Network</b>.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>Sakugaloader uses public content from Sakugabooru and is not affiliated with it. It does not host or license any clips: all rights belong to their owners. Use responsibly.</p>
+  <p><a href="https://github.com/wrdflap21-code/Sakuga-Upadate/releases">All releases</a></p>
+</footer>
+
+<script src="site.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
