@@ -1,0 +1,132 @@
+// Older Windows versions (the arrow beside the download button) and the update notes box.
+// Both come from the published GitHub releases, so a new release shows up without editing the site.
+(function () {
+  'use strict';
+  if (!window.fetch) return;
+  var live = 'https://api.github.com/repos/wrdflap21-code/Sakuga-Upadate/releases?per_page=100';
+  var official = 'https://github.com/wrdflap21-code/Sakuga-Upadate/releases/download/';
+
+  function make(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function list(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (data) {
+      var releases = data.filter(function (r) { return !r.draft && !r.prerelease && /^v\d+\.\d+\.\d+$/.test(r.tag_name); }).map(function (r) {
+        var version = r.tag_name.slice(1);
+        var zip = r.assets.filter(function (a) { return a.name === 'Sakugaloader-v' + version + '.zip' && String(a.browser_download_url).indexOf(official) === 0; })[0];
+        return { version: version, date: new Date(r.published_at), body: String(r.body || ''), windows: zip ? zip.browser_download_url : '' };
+      });
+      releases.sort(function (a, b) {
+        var x = a.version.split('.'), y = b.version.split('.');
+        return (y[0] - x[0]) || (y[1] - x[1]) || (y[2] - x[2]);
+      });
+      if (!releases.length) throw new Error();
+      return releases;
+    });
+  }
+  function day(date) {
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  // **bold** and `code` inside a line, always as text nodes.
+  function inline(el, text) {
+    text.split(/(\*\*[^*]+\*\*|`[^`]+`)/).forEach(function (part) {
+      if (/^\*\*.+\*\*$/.test(part)) el.appendChild(make('b', '', part.slice(2, -2)));
+      else if (/^`.+`$/.test(part)) el.appendChild(make('code', '', part.slice(1, -1)));
+      else if (part) el.appendChild(document.createTextNode(part));
+    });
+  }
+  // Headings, bullets and plain lines. Install instructions and checksums stay on GitHub.
+  function notes(body) {
+    var box = make('div'), items = null, skipping = false;
+    body.split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) return;
+      var heading = line.match(/^#{1,6}\s+(.*)$/) || line.match(/^\*\*([^*]+)\*\*$/);
+      if (heading) {
+        items = null;
+        skipping = /^install/i.test(heading[1]);
+        if (!skipping && !/^Sakugaloader v?\d/i.test(heading[1])) box.appendChild(make('h4', '', heading[1]));
+        return;
+      }
+      if (skipping || /SHA256.*[0-9a-f]{64}|^Installation:/i.test(line)) return;
+      if (/^[-*]\s+/.test(line)) {
+        if (!items) { items = make('ul'); box.appendChild(items); }
+        var item = make('li');
+        inline(item, line.replace(/^[-*]\s+/, ''));
+        items.appendChild(item);
+        return;
+      }
+      items = null;
+      var text = make('p');
+      inline(text, line);
+      box.appendChild(text);
+    });
+    if (!box.firstChild) box.appendChild(make('p', '', 'No notes for this version.'));
+    return box;
+  }
+
+  function updateNotes(releases) {
+    var section = document.getElementById('updates');
+    if (!section) return;
+    var tabs = section.querySelector('.log-versions'), body = section.querySelector('.log-body');
+    function show(release, button) {
+      tabs.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+      body.textContent = '';
+      var title = make('h3', '', 'Sakugaloader v' + release.version);
+      if (release === releases[0]) title.appendChild(make('span', 'tag', 'Latest'));
+      body.append(title, make('p', 'date', day(release.date)), notes(release.body));
+      body.scrollTop = 0;
+    }
+    releases.forEach(function (release, index) {
+      var button = make('button', '', 'v' + release.version);
+      button.type = 'button';
+      button.addEventListener('click', function () { show(release, button); });
+      tabs.appendChild(button);
+      if (!index) show(release, button);
+    });
+    section.hidden = false;
+    document.querySelectorAll('[data-updates]').forEach(function (el) { el.hidden = false; });
+  }
+
+  function olderVersions(releases) {
+    var older = releases.slice(1).filter(function (r) { return r.windows; });
+    if (!older.length) return;
+    document.querySelectorAll('.split').forEach(function (split) {
+      var main = split.querySelector('[data-dl="win"]'), arrow = split.querySelector('.dl-more'), menu = split.querySelector('.dl-menu');
+      function row(href, name, detail, recommended) {
+        var link = make('a', recommended ? 'recommended' : '');
+        link.href = href;
+        link.append(make('strong', '', name), make('small', '', detail));
+        if (recommended) link.appendChild(make('span', 'tag', 'Recommended'));
+        return link;
+      }
+      menu.append(row(main.href, 'v' + releases[0].version, 'Latest · Installer', true), make('p', '', 'Older versions (ZIP)'));
+      older.forEach(function (r) { menu.appendChild(row(r.windows, 'v' + r.version, day(r.date))); });
+      arrow.addEventListener('click', function () {
+        var open = menu.hidden;
+        closeMenus();
+        menu.hidden = !open;
+        arrow.setAttribute('aria-expanded', String(open));
+      });
+      split.classList.add('ready');
+      arrow.hidden = false;
+    });
+  }
+  function closeMenus() {
+    document.querySelectorAll('.dl-menu').forEach(function (menu) { menu.hidden = true; });
+    document.querySelectorAll('.dl-more').forEach(function (arrow) { arrow.setAttribute('aria-expanded', 'false'); });
+  }
+  document.addEventListener('click', function (event) {
+    if (!event.target.closest('.split') || event.target.closest('.dl-menu a')) closeMenus();
+  });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeMenus(); });
+
+  list(live).catch(function () { return list('releases.json'); }).then(function (releases) {
+    olderVersions(releases);
+    updateNotes(releases);
+  }).catch(function () {});
+})();
