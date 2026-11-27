@@ -36,8 +36,8 @@
   var canHover = window.matchMedia('(hover: hover)').matches;
 
   var toastTimer = 0;
-  function notify(text) {
-    toast.firstChild.textContent = text;
+  function notify() {
+    toast.firstChild.textContent = 'Download the extension to unlock all features.';
     toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.hidden = true; }, 4000);
@@ -88,7 +88,7 @@
     var ae = make('button', 'd-ae', 'Ae');
     ae.type = 'button';
     ae.title = 'Import into After Effects';
-    ae.addEventListener('click', function () { notify('Importing into After Effects works in the panel.'); });
+    ae.addEventListener('click', notify);
     el.append(open, score, ae);
     if (canHover && post.video) {
       var playing = null, wait = 0;
@@ -121,7 +121,7 @@
       var from = (state.page - 1) * LIMIT;
       var data = { results: found.slice(from, from + LIMIT), more: found.length > from + LIMIT, total: found.length };
       data.results.forEach(function (post) { grid.appendChild(card(post)); });
-      status.textContent = data.results.length ? data.total + ' clips · Page ' + state.page : 'Not in this demo. The panel searches all of Sakugabooru.';
+      status.textContent = data.results.length ? data.total + ' clips · Page ' + state.page : 'Not in this demo. Download the extension to unlock all features.';
       pager.hidden = state.mode === 'random' || (state.page === 1 && !data.more);
       $('.d-prev').disabled = state.page === 1;
       $('.d-next').disabled = !data.more;
@@ -180,9 +180,13 @@
   root.querySelectorAll('[data-mode]').forEach(function (b) {
     b.addEventListener('click', function () { start(input.value, b.getAttribute('data-mode')); });
   });
-  root.querySelectorAll('[data-locked]').forEach(function (b) {
-    b.addEventListener('click', function () { notify(b.getAttribute('data-locked') + ' is available in the panel.'); });
+  // Anything the demo cannot do says so: locked buttons, empty parts of the panel and the right-click.
+  var panel = $('.demo');
+  panel.addEventListener('click', function (event) {
+    if (event.target.closest('.d-toast')) return;
+    if (event.target.closest('[data-locked]') || !event.target.closest('button, input, a, video')) notify();
   });
+  panel.addEventListener('contextmenu', function (event) { if (!event.target.closest('input, a')) notify(); });
   $('.d-prev').addEventListener('click', function () { if (state.page > 1) { state.page--; search(); } });
   $('.d-next').addEventListener('click', function () { state.page++; search(); });
   $('.d-close').addEventListener('click', closePlayer);
