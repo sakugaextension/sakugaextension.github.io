@@ -1,14 +1,13 @@
 (function () {
   'use strict';
 
-  // The Windows button gets the installer, which fetches the newest panel by itself. The Mac link and both version
-  // numbers follow the channel files the panel reads, so a new release needs no site edit.
+  // The Windows button gets the installer, which fetches the newest panel by itself; its version number follows the
+  // channel the panel reads. The Mac button follows the release list (versions.js), so a release needs no site edit.
   var channels = 'https://raw.githubusercontent.com/wrdflap21-code/Sakuga-Upadate/main/channels/';
   var releases = 'https://github.com/wrdflap21-code/Sakuga-Upadate/releases/download/';
-  [['win', 'stable.json'], ['mac', 'stable-mac.json']].forEach(function (item) {
+  [['win', 'stable.json']].forEach(function (item) {
     fetch(channels + item[1]).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
       if (!data || !data.published || String(data.downloadUrl).indexOf(releases) !== 0) return;
-      if (item[0] === 'mac') document.querySelectorAll('[data-dl="mac"]').forEach(function (link) { link.href = data.downloadUrl; });
       document.querySelectorAll('[data-dl="' + item[0] + '"] .ver').forEach(function (el) { el.textContent = 'v' + data.version; });
     }).catch(function () {});
   });

@@ -260,3 +260,10 @@ html::-webkit-scrollbar-track{background:var(--bg)}
 .split.ready{border-radius:12px;box-shadow:0 8px 34px rgba(255,59,107,.4)}
 .split.ready .dl.primary{box-shadow:none}
 @media (prefers-reduced-motion:reduce){.split{transition:none}}
+
+/* Mac button with its own versions menu, in the outline style. */
+.split.mac .dl-more{background:var(--card);border:1px solid var(--line);border-left-color:rgba(255,255,255,.18);color:var(--text,#fff)}
+.split.mac .dl-more:hover,.split.mac .dl-more[aria-expanded=true]{background:rgba(255,59,107,.25)}
+.split.mac .dl-more[hidden]{display:none}
+.split.mac.ready{box-shadow:none}
+.split.mac.ready .dl{border-right:0}
