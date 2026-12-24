@@ -1,6 +1,15 @@
 (function () {
   'use strict';
 
+  // Download clicks, counted by button (the versions in its menu included).
+  var names = { win: 'Download: Windows', old: 'Download: After Effects 2018 to 2020', mac: 'Download: Mac' };
+  document.addEventListener('click', function (event) {
+    var split = event.target.closest('.split a') && event.target.closest('.split'), button = split && split.querySelector('[data-dl]');
+    if (!button || !window.goatcounter || !window.goatcounter.count) return;
+    var key = button.getAttribute('data-dl');
+    window.goatcounter.count({ path: 'download-' + key, title: names[key], event: true });
+  });
+
   // Previews: put media/<name>.mp4 (or .gif) in the site folder and it appears in its place.
   document.querySelectorAll('[data-media]').forEach(function (box) {
     var name = box.getAttribute('data-media'), base = 'media/' + name;
