@@ -110,6 +110,7 @@
       var main = split.querySelector('[data-dl]'), arrow = split.querySelector('.dl-more'), menu = split.querySelector('.dl-menu');
       var rows = [];
       if (main.getAttribute('data-dl') === 'win') {
+        main.querySelector('.ver').textContent = 'v' + releases[0].version;
         rows.push(row(main.href, 'v' + releases[0].version, 'Latest · Installer', true));
         var older = releases.slice(1).filter(function (r) { return r.windows; });
         if (older.length) rows.push(make('p', '', 'Older versions (ZIP)'));
@@ -118,6 +119,7 @@
         // The same installer: it picks the version for After Effects 2018-2020 by itself.
         var olds = releases.filter(function (r) { return r.old; });
         if (!olds.length) return;
+        main.querySelector('.ver').textContent = 'v' + olds[0].version;
         rows.push(row(main.href, 'v' + olds[0].version, 'Latest · Installer', true));
         olds.forEach(function (r) { rows.push(row(r.old, 'v' + r.version, 'ZIP')); });
       } else {
