@@ -5,7 +5,7 @@
   // channel the panel reads. The Mac button follows the release list (versions.js), so a release needs no site edit.
   var channels = 'https://raw.githubusercontent.com/wrdflap21-code/Sakuga-Upadate/main/channels/';
   var releases = 'https://github.com/wrdflap21-code/Sakuga-Upadate/releases/download/';
-  [['win', 'stable.json']].forEach(function (item) {
+  [['win', 'stable.json'], ['old', 'stable.json']].forEach(function (item) {
     fetch(channels + item[1]).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
       if (!data || !data.published || String(data.downloadUrl).indexOf(releases) !== 0) return;
       document.querySelectorAll('[data-dl="' + item[0] + '"] .ver').forEach(function (el) { el.textContent = 'v' + data.version; });

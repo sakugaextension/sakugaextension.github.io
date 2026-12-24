@@ -22,7 +22,7 @@
           return found ? found.browser_download_url : '';
         }
         return { version: version, date: new Date(r.published_at), body: String(r.body || ''), windows: zip ? zip.browser_download_url : '',
-          mac: asset(/^Sakugaloader-Mac-v[\d.]+\.zip$/), macInstaller: asset(/^Sakugaloader-Mac-[\d.]+\.pkg$/) || asset(/^Sakugaloader-Mac-installer\.zip$/) };
+          old: asset(/^Sakugaloader-AE2018-v[\d.]+\.zip$/), mac: asset(/^Sakugaloader-Mac-v[\d.]+\.zip$/), macInstaller: asset(/^Sakugaloader-Mac-[\d.]+\.pkg$/) || asset(/^Sakugaloader-Mac-installer\.zip$/) };
       });
       releases.sort(function (a, b) {
         var x = a.version.split('.'), y = b.version.split('.');
@@ -114,6 +114,12 @@
         var older = releases.slice(1).filter(function (r) { return r.windows; });
         if (older.length) rows.push(make('p', '', 'Older versions (ZIP)'));
         older.forEach(function (r) { rows.push(row(r.windows, 'v' + r.version, day(r.date))); });
+      } else if (main.getAttribute('data-dl') === 'old') {
+        // The same installer: it picks the version for After Effects 2018-2020 by itself.
+        var olds = releases.filter(function (r) { return r.old; });
+        if (!olds.length) return;
+        rows.push(row(main.href, 'v' + olds[0].version, 'Latest · Installer', true));
+        olds.forEach(function (r) { rows.push(row(r.old, 'v' + r.version, 'ZIP')); });
       } else {
         var macs = releases.filter(function (r) { return r.mac; }), latest = macs[0];
         if (!latest) return;
