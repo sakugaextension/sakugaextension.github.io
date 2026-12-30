@@ -112,7 +112,8 @@
       if (main.getAttribute('data-dl') === 'win') {
         main.querySelector('.ver').textContent = 'v' + releases[0].version;
         rows.push(row(main.href, 'v' + releases[0].version, 'Latest · Installer', true));
-        var older = releases.slice(1).filter(function (r) { return r.windows; });
+        // From 4.3.6 on the Windows ZIP has no installer inside: it is only for updates.
+        var older = releases.slice(1).filter(function (r) { return r.windows && r.version.localeCompare('4.3.6', 'en', { numeric: true }) < 0; });
         if (older.length) rows.push(make('p', '', 'Older versions (ZIP)'));
         older.forEach(function (r) { rows.push(row(r.windows, 'v' + r.version, day(r.date))); });
       } else if (main.getAttribute('data-dl') === 'old') {
@@ -123,7 +124,8 @@
         rows.push(row(main.href, 'v' + olds[0].version, 'Latest · Installer', true));
         olds.forEach(function (r) { rows.push(row(r.old, 'v' + r.version, 'ZIP')); });
       } else {
-        var macs = releases.filter(function (r) { return r.mac; }), latest = macs[0];
+        // The Mac installer is attached a little after a release: until then the previous version stays.
+        var macs = releases.filter(function (r, i) { return r.mac && (i || r.macInstaller); }), latest = macs[0];
         if (!latest) return;
         var best = latest.macInstaller || latest.mac, kind = latest.macInstaller ? 'Installer' : 'ZIP';
         main.href = best;
